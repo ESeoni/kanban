@@ -187,29 +187,33 @@ function parseSession(value: unknown): SupabaseSession {
   }
 
   const session = value as Record<string, unknown>;
+  const accessToken = session.access_token;
+  const refreshToken = session.refresh_token;
   const user = session.user as Record<string, unknown> | undefined;
 
-  const invalidFields = [
-    !isPlausibleToken(session.access_token) ? "access_token" : null,
-    !isPlausibleRefreshToken(session.refresh_token)
-      ? "refresh_token"
-      : null,
+  if (
+    !isPlausibleToken(accessToken) ||
+    !isPlausibleRefreshToken(refreshToken) ||
     !user ||
     typeof user.id !== "string" ||
     !UUID_PATTERN.test(user.id)
-      ? "user.id"
-      : null,
-  ].filter(Boolean);
+  ) {
+    const invalidFields = [
+      !isPlausibleToken(accessToken) ? "access_token" : null,
+      !isPlausibleRefreshToken(refreshToken) ? "refresh_token" : null,
+      !user || typeof user.id !== "string" || !UUID_PATTERN.test(user.id)
+        ? "user.id"
+        : null,
+    ].filter(Boolean);
 
-  if (invalidFields.length) {
     throw new Error(
       `Supabase returned an incomplete session (invalid: ${invalidFields.join(", ")}).`,
     );
   }
 
   return {
-    accessToken: session.access_token,
-    refreshToken: session.refresh_token,
+    accessToken,
+    refreshToken,
     expiresIn:
       typeof session.expires_in === "number" &&
       Number.isFinite(session.expires_in)
