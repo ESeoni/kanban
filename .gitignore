@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Vercel local project link
+.vercel/
+
+# Supabase
+supabase/
+
+
+# Logs and test output
+*.log
+coverage/
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+.local-dev/

@@ -1,0 +1,429 @@
+/* ============================================================
+   Variables and base
+   ============================================================ */
+
+:root {
+  --sidebar-closed: clamp(48px, 5vw, 72px);
+  --sidebar-open: min(220px, 85vw);
+  --content-gap: 24px;
+  --page-padding: 20px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Raleway", Arial, sans-serif;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* ============================================================
+   Header, sidebar, page content, and footer
+   ============================================================ */
+
+header {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 190px;
+  margin-left: 0;
+  padding: 20px;
+  box-sizing: border-box;
+  text-align: center;
+  background-color: #000000;
+  background-image:
+    linear-gradient(to top, rgb(0 0 0 / 0.6) 0%, rgb(0 0 0 / 0) 100%),
+    url("header.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+body.nav-open header {
+  margin-left: calc(var(--sidebar-open) - var(--sidebar-closed));
+}
+
+header h1 {
+  color: white;
+  font-size: 2.5em;
+  -webkit-text-stroke: 0.02em #000000;
+}
+
+body > nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: var(--sidebar-closed);
+  height: 100%;
+  padding-top: 60px;
+  overflow-x: hidden;
+  background-color: #000000;
+}
+
+body.nav-open > nav {
+  width: var(--sidebar-open);
+}
+
+body > nav a {
+  display: block;
+  padding: 8px 8px 8px 32px;
+  color: #ffffff;
+  font-size: 25px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  -webkit-text-stroke: 0.006em #12bc00;
+}
+
+body > nav a:hover {
+  color: #12bc00;
+}
+
+#navbtn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 10px 15px;
+  border: none;
+  background-color: #000000;
+  color: white;
+  font-size: 36px;
+  cursor: pointer;
+}
+
+#nav_links a {
+  opacity: 0;
+  visibility: hidden;
+}
+
+body.nav-open #nav_links a {
+  opacity: 1;
+  visibility: visible;
+}
+
+main {
+  margin-left: calc(var(--sidebar-closed) + var(--content-gap));
+}
+
+body.nav-open main {
+  margin-left: calc(var(--sidebar-open) + var(--content-gap));
+}
+
+main {
+  margin-top: 200px;
+  padding: var(--page-padding);
+  -webkit-text-stroke: 0.006em #12bc00;
+}
+
+/* Match the footer's outer edges to the board inside main. */
+footer {
+  margin-right: var(--page-padding);
+  margin-left: calc(
+    var(--sidebar-closed) + var(--content-gap) + var(--page-padding)
+  );
+}
+
+body.nav-open footer {
+  margin-left: calc(
+    var(--sidebar-open) + var(--content-gap) + var(--page-padding)
+  );
+}
+
+/* Enable sidebar motion only after the first layout has settled.
+   sidebar.js adds .nav-ready after two animation frames. */
+body.nav-ready header,
+body.nav-ready main,
+body.nav-ready footer {
+  transition: margin-left 0.5s ease;
+}
+
+body.nav-ready > nav {
+  transition: width 0.5s ease;
+}
+
+body.nav-ready #nav_links a {
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+}
+
+/* Site footer */
+
+.site-footer {
+  margin-top: 3rem;
+  padding: 1.75rem clamp(1rem, 4vw, 3rem) 1.25rem;
+  border-top: 6px solid #12bc00;
+  background: #000000;
+  color: #ffffff;
+}
+
+.site-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 3rem;
+  align-items: start;
+  justify-content: space-between;
+}
+
+.site-footer-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.site-footer-note {
+  margin: 0.3rem 0 0;
+  color: #d1d5db;
+}
+
+.site-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+}
+
+.site-footer-links a {
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-footer-links a:hover,
+.site-footer-links a:focus-visible {
+  color: #12bc00;
+  text-decoration: underline;
+}
+
+.site-footer-meta {
+  margin: 1.5rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(255 255 255 / 0.25);
+  color: #d1d5db;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 760px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   About page
+   ============================================================ */
+
+.about-page {
+  line-height: 1.65;
+}
+
+.about-kicker {
+  margin: 0 0 0.35rem;
+  color: #15803d;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.about-page h2 {
+  margin-top: 0;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.05;
+}
+
+.about-lede {
+  font-size: 1.18rem;
+}
+
+.about-section {
+  margin-top: 2.5rem;
+}
+
+.about-section h3 {
+  margin-bottom: 0.65rem;
+  font-size: 1.45rem;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.about-card {
+  padding: 1.1rem;
+  border: 1px solid #bbd8ae;
+  border-top: 6px solid #65a30d;
+  border-radius: 14px;
+  background: #f3f7ef;
+}
+
+.about-card:nth-child(2) {
+  border-top-color: #16a34a;
+  background: #eef8e9;
+}
+
+.about-card:nth-child(3) {
+  border-top-color: #166534;
+  background: #e4f3dc;
+}
+
+.about-card h4 {
+  margin: 0 0 0.45rem;
+  font-size: 1.08rem;
+}
+
+.about-card p {
+  margin: 0;
+}
+
+.about-page li + li {
+  margin-top: 0.35rem;
+}
+
+.about-credits {
+  padding-top: 1.25rem;
+  border-top: 1px solid #d1d5db;
+  color: #374151;
+  font-size: 0.95rem;
+}
+
+/* ============================================================
+   Responsive preferences
+   ============================================================ */
+
+@media screen and (max-height: 450px) {
+  body > nav {
+    padding-top: 15px;
+  }
+
+  body > nav a {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 760px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile shell: the open sidebar overlays content instead of
+   squeezing it into the remaining phone width. */
+@media (max-width: 760px) {
+  :root {
+    --sidebar-closed: 48px;
+    --sidebar-open: min(220px, 78vw);
+    --content-gap: 12px;
+    --page-padding: 12px;
+  }
+
+  header {
+    height: 150px;
+    padding: 16px;
+  }
+
+  body.nav-open header {
+    margin-left: 0;
+  }
+
+  header h1 {
+    font-size: 2rem;
+  }
+
+  body > nav {
+    z-index: 20;
+  }
+
+  body.nav-open > nav {
+    box-shadow: 0 0 32px rgb(0 0 0 / 0.45);
+  }
+
+  body > nav a {
+    padding-left: 24px;
+    font-size: 20px;
+  }
+
+  main,
+  body.nav-open main {
+    margin-top: 160px;
+    margin-left: calc(var(--sidebar-closed) + var(--content-gap));
+  }
+
+  footer,
+  body.nav-open footer {
+    margin-right: var(--page-padding);
+    margin-left: calc(
+      var(--sidebar-closed) + var(--content-gap) + var(--page-padding)
+    );
+  }
+
+  .site-footer {
+    padding: 1.25rem 1rem 1rem;
+  }
+
+  .site-footer-inner {
+    flex-direction: column;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: max(1rem, 1em);
+  }
+
+  button {
+    min-height: 44px;
+  }
+}
+
+/* Turnstile gate for creating a new anonymous board. */
+.captcha-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  box-sizing: border-box;
+  background: rgb(0 0 0 / 0.62);
+}
+
+.captcha-card {
+  width: min(440px, 100%);
+  padding: 1.5rem;
+  box-sizing: border-box;
+  border: 2px solid black;
+  border-radius: 14px;
+  background: #f3f7ef;
+  color: black;
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.4);
+}
+
+.captcha-card h2 {
+  margin-top: 0;
+}
+
+.captcha-widget {
+  min-height: 65px;
+  margin: 1.25rem 0;
+}
+
+.captcha-error {
+  min-height: 1.25em;
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+.captcha-cancel {
+  padding: 0.65rem 1rem;
+  border: 1px solid black;
+  border-radius: 6px;
+  background: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}

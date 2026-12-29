@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="Edit team members for the Kanban Football board."
+    >
+    <title>Kanban Football Team</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="team.css">
+    <script src="./sidebar.js" defer></script>
+    <script type="module" src="./team.js" defer></script>
+    <link rel="icon" type="image/jpeg" href="favicon.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
+  </head>
+
+  <body class="nav-open">
+    <a href="index.html">
+      <header>
+        <h1>Kanban Football</h1>
+      </header>
+    </a>
+
+    <nav>
+      <a href="javascript:void(0)" id="navbtn" onclick="closeNav()">&times;</a>
+      <span id="nav_links">
+        <a href="index.html">Home</a>
+        <a href="stats.html">Stats</a>
+        <a href="team.html" aria-current="page">Team</a>
+        <a href="about.html">About</a>
+      </span>
+    </nav>
+
+    <main class="team-page">
+      <div class="team-heading">
+        <div>
+          <h2>Team&nbsp;members</h2>
+          <p id="team-status" role="status" aria-live="polite">
+            Loading your team…
+          </p>
+        </div>
+        <button id="team-retry" type="button" hidden>Try again</button>
+      </div>
+
+      <section class="team-card" id="add-member-card" hidden>
+        <h3>Add team&nbsp;member</h3>
+        <form id="add-team-member-form" class="member-form">
+          <label>
+            Name
+            <input
+              id="new-team-member-name"
+              type="text"
+              maxlength="80"
+              autocomplete="off"
+              required
+            >
+          </label>
+
+          <label>
+            Color
+            <span class="color-controls">
+              <input id="new-team-member-color" type="color" value="#14532d">
+              <input
+                id="new-team-member-color-text"
+                type="text"
+                value="#14532d"
+                maxlength="7"
+                pattern="#[0-9a-fA-F]{6}"
+                aria-label="New team member color hex value"
+              >
+            </span>
+          </label>
+
+          <button type="submit" id="add-team-member-button">Add member</button>
+        </form>
+        <p id="add-team-member-error" class="form-error" role="alert"></p>
+      </section>
+
+      <section class="team-card" id="member-list-card" hidden>
+        <div class="team-card-heading">
+          <h3>Current&nbsp;team</h3>
+          <button
+            id="clear-all-members"
+            class="danger-button"
+            type="button"
+            disabled
+          >
+            Clear All
+          </button>
+        </div>
+        <div id="member-list"></div>
+        <p id="member-list-empty" class="team-empty" hidden>
+          No team members&nbsp;yet.
+        </p>
+      </section>
+    </main>
+
+    <dialog id="delete-member-dialog" aria-labelledby="delete-member-title">
+      <h2 id="delete-member-title">Delete this team member?</h2>
+      <p id="delete-member-message"></p>
+      <p id="delete-member-error" class="form-error" role="alert"></p>
+
+      <div class="dialog-actions">
+        <button id="cancel-delete-member" type="button">Cancel</button>
+        <button id="confirm-delete-member" class="danger-button" type="button">
+          Delete
+        </button>
+      </div>
+    </dialog>
+
+    <dialog
+      id="clear-all-members-dialog"
+      aria-labelledby="clear-all-members-title"
+    >
+      <h2 id="clear-all-members-title">Clear all team members?</h2>
+      <p id="clear-all-members-message"></p>
+      <p id="clear-all-members-error" class="form-error" role="alert"></p>
+
+      <div class="dialog-actions">
+        <button id="cancel-clear-all-members" type="button">Cancel</button>
+        <button
+          id="confirm-clear-all-members"
+          class="danger-button"
+          type="button"
+        >
+          Clear All
+        </button>
+      </div>
+    </dialog>
+
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <div>
+                <p class="site-footer-title">Kanban&nbsp;Football</p>
+                <p class="site-footer-note">
+                    A small demo board for moving work downfield.
+                </p>
+            </div>
+
+            <nav class="site-footer-links" aria-label="Footer">
+                <a href="index.html">Home</a>
+                <a href="stats.html">Stats</a>
+                <a href="team.html">Team</a>
+                <a href="about.html">About</a>
+            </nav>
+        </div>
+
+        <p class="site-footer-meta">
+            Built by Ember&nbsp;Seoni · Header&nbsp;image:&nbsp;CC0
+        </p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "dependencies": {
+    "@vercel/functions": "^4.0.8"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "dotenv-cli": "^11.1.0",
+    "express": "^5.3.0",
+    "supabase": "^3.8.0",
+    "typescript": "^7.1.2",
+    "vercel": "^69.10.0"
+  },
+  "scripts": {
+    "vercel-dev": "dotenv -e .env.local -- vercel dev --local --listen 3001",
+    "build": "echo Static site: no build step",
+    "local-dev": "node --no-warnings scripts/build-local-dev.mjs && dotenv -e .env.local -- node scripts/local-dev-server.mjs"
+  }
+}

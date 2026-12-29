@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en-us">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Main Kanban Football field.">
+        <title>Kanban Football</title>
+        <link rel="stylesheet" href="styles.css">
+        <link rel="stylesheet" href="board.css">
+        <script src="./sidebar.js" defer></script>
+        <script type="module" src="./app.js" defer></script>
+        <link rel="icon" type="image/jpeg" href="favicon.jpg">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+    </head>
+    <body class="nav-open">
+        <a href="index.html">
+            <header href="index.html">
+                <h1>Kanban Football</h1>
+            </header>
+        </a>
+        <nav>
+            <a href="javascript:void(0)" id="navbtn" onclick="closeNav()">&times;</a>
+            <span id="nav_links">
+                <a href="index.html">Home</a>
+                <a href="stats.html">Stats</a>
+                <a href="team.html">Team</a>
+                <a href="about.html">About</a>
+            </span>
+        </nav>
+        <main>
+            <div class="board-toolbar">
+                <button
+                    id="clear-all-cards"
+                    class="danger-button"
+                    type="button"
+                    disabled
+                >
+                    Clear All
+                </button>
+            </div>
+            <div class="board">
+                <table class="stage-todo" data-status="todo">
+                    <thead>
+                        <tr>
+                        <th>To-Do</th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="drop-zone">
+                        <tr class="new-row">
+                        <td class="button_td">
+                            <button type="button" class="new-card-button" disabled>New</button>
+                        </td>
+                        </tr>
+
+                        <tr class="spacer-row" aria-hidden="true">
+                        <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <table class="stage-in-progress" data-status="in_progress">
+                    <thead>
+                        <tr>
+                        <th>In&nbsp;Progress</th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="drop-zone">
+                        <tr class="new-row">
+                        <td class="button_td">
+                            <button type="button" class="new-card-button" disabled>New</button>
+                        </td>
+                        </tr>
+
+                        <tr class="spacer-row" aria-hidden="true">
+                        <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <table class="stage-in-review" data-status="in_review">
+                    <thead>
+                        <tr>
+                        <th>In&nbsp;Review</th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="drop-zone">
+                        <tr class="new-row">
+                        <td class="button_td">
+                            <button type="button" class="new-card-button" disabled>New</button>
+                        </td>
+                        </tr>
+
+                        <tr class="spacer-row" aria-hidden="true">
+                        <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <table class="stage-done" data-status="done">
+                    <thead>
+                        <tr>
+                        <th>Done</th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="drop-zone">
+                        <tr class="new-row">
+                        <td class="button_td">
+                            <button type="button" class="new-card-button" disabled>New</button>
+                        </td>
+                        </tr>
+
+                        <tr class="spacer-row" aria-hidden="true">
+                        <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div
+                    id="board-loading"
+                    class="board-loading"
+                    role="status"
+                    aria-live="polite"
+                >
+                    <div class="loading-card">
+                        <div class="loading-ball" aria-hidden="true"></div>
+                        <p id="board-loading-message">Loading your board…</p>
+
+                        <div class="loading-bar" aria-hidden="true">
+                        <span></span>
+                        </div>
+
+                        <button id="board-retry" type="button" hidden>
+                        Try again
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <dialog id="new-card-dialog" class="new-card-dialog">
+            <form id="new-card-form">
+                <div class="dialog-header">
+                <h2 id="card-dialog-title">New card</h2>
+                <button type="button" class="dialog-close" aria-label="Close">
+                    ×
+                </button>
+                </div>
+
+                <label>
+                Title
+                <input
+                    name="title"
+                    type="text"
+                    maxlength="255"
+                    required
+                    autocomplete="off"
+                >
+                </label>
+
+                <label>
+                Description
+                <textarea name="description" rows="4"></textarea>
+                </label>
+
+                <div class="form-row">
+                <label>
+                    Status
+                    <select name="status">
+                    <option value="todo">To-Do</option>
+                    <option value="in_progress">In&nbsp;Progress</option>
+                    <option value="in_review">In&nbsp;Review</option>
+                    <option value="done">Done</option>
+                    </select>
+                </label>
+
+                <label>
+                    Priority
+                    <select name="priority">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                    </select>
+                </label>
+                </div>
+
+                <label>
+                Due&nbsp;date
+                <input name="due_date" type="date">
+                </label>
+
+                <label>
+                Assigned team&nbsp;member
+                <select name="assignee_id" id="assignee-select"></select>
+                </label>
+
+                <button type="button" id="toggle-add-member">
+                Add team member
+                </button>
+
+                <section id="add-member-section" class="add-member-section" hidden>
+                <h3>Add team member</h3>
+
+                <div class="form-row">
+                    <label>
+                    Name
+                    <input
+                        id="new-member-name"
+                        type="text"
+                        maxlength="80"
+                        autocomplete="off"
+                    >
+                    </label>
+
+                    <label>
+                    Color
+                    <input id="new-member-color" type="color" value="#14532d">
+                    </label>
+                </div>
+
+                <p id="add-member-error" class="form-error" aria-live="polite"></p>
+
+                <button type="button" id="add-member-button">
+                    Add and select member
+                </button>
+                </section>
+                <p id="card-form-error" class="form-error" role="alert"></p>
+                <div class="dialog-actions">
+                <button type="button" class="dialog-close">Cancel</button>
+                <button type="submit" id="card-submit-button">Create card</button>
+                <button id="delete-card-button" class="danger-button" type="button" hidden>Delete card</button>
+                </div>
+            </form>
+        </dialog>
+        <dialog id="delete-card-dialog" aria-labelledby="delete-card-title">
+            <h2 id="delete-card-title">Delete this card?</h2>
+            <p>
+                “<span id="delete-card-name"></span>” will be permanently deleted.
+            </p>
+            <p id="delete-card-error" class="form-error" role="alert"></p>
+
+            <div class="dialog-actions">
+                <button id="cancel-delete-card" type="button">Cancel</button>
+                <button id="confirm-delete-card" class="danger-button" type="button">
+                Delete
+                </button>
+            </div>
+        </dialog>
+        <dialog id="clear-all-cards-dialog" aria-labelledby="clear-all-cards-title">
+            <h2 id="clear-all-cards-title">Clear all cards?</h2>
+            <p id="clear-all-cards-message"></p>
+            <p id="clear-all-cards-error" class="form-error" role="alert"></p>
+
+            <div class="dialog-actions">
+                <button id="cancel-clear-all-cards" type="button">Cancel</button>
+                <button
+                    id="confirm-clear-all-cards"
+                    class="danger-button"
+                    type="button"
+                >
+                    Clear All
+                </button>
+            </div>
+        </dialog>
+        <footer class="site-footer">
+            <div class="site-footer-inner">
+                <div>
+                    <p class="site-footer-title">Kanban&nbsp;Football</p>
+                    <p class="site-footer-note">
+                        A small demo board for moving work downfield.
+                    </p>
+                </div>
+
+                <nav class="site-footer-links" aria-label="Footer">
+                    <a href="index.html">Home</a>
+                    <a href="stats.html">Stats</a>
+                    <a href="team.html">Team</a>
+                    <a href="about.html">About</a>
+                </nav>
+            </div>
+
+            <p class="site-footer-meta">
+                Built by Ember&nbsp;Seoni · Header&nbsp;image:&nbsp;CC0
+            </p>
+        </footer>
+    </body>
+</html>

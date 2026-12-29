@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="Task statistics for the Kanban Football board."
+    >
+    <title>Kanban Football Stats</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="stats.css">
+    <script src="./sidebar.js" defer></script>
+    <script type="module" src="./stats.js" defer></script>
+    <link rel="icon" type="image/jpeg" href="favicon.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
+  </head>
+
+  <body class="nav-open">
+    <a href="index.html">
+      <header>
+        <h1>Kanban Football</h1>
+      </header>
+    </a>
+
+    <nav>
+      <a href="javascript:void(0)" id="navbtn" onclick="closeNav()">&times;</a>
+      <span id="nav_links">
+        <a href="index.html">Home</a>
+        <a href="stats.html" aria-current="page">Stats</a>
+        <a href="team.html">Team</a>
+        <a href="about.html">About</a>
+      </span>
+    </nav>
+
+    <main class="stats-page">
+      <div class="stats-heading">
+        <div>
+          <h2>Board&nbsp;stats</h2>
+          <p id="stats-status" role="status" aria-live="polite">
+            Loading your stats…
+          </p>
+        </div>
+        <button id="stats-retry" type="button" hidden>Try again</button>
+      </div>
+
+      <section
+        class="stats-summary"
+        aria-label="Board summary"
+        id="stats-summary"
+        hidden
+      >
+        <article class="summary-card">
+          <span>Total&nbsp;tasks</span>
+          <strong id="summary-total">0</strong>
+        </article>
+        <article class="summary-card">
+          <span>Open</span>
+          <strong id="summary-open">0</strong>
+        </article>
+        <article class="summary-card">
+          <span>Done</span>
+          <strong id="summary-done">0</strong>
+        </article>
+        <article class="summary-card">
+          <span>Overdue</span>
+          <strong id="summary-overdue">0</strong>
+        </article>
+      </section>
+
+      <section class="stats-charts" id="stats-charts" hidden>
+        <article class="stats-card">
+          <h3>By&nbsp;status</h3>
+          <div id="status-chart"></div>
+        </article>
+
+        <article class="stats-card">
+          <h3>By&nbsp;priority</h3>
+          <div id="priority-chart"></div>
+        </article>
+
+        <article class="stats-card">
+          <h3>By&nbsp;assignee</h3>
+          <div id="assignee-chart"></div>
+        </article>
+      </section>
+
+      <section class="stats-card breakdown-card" id="breakdown-card" hidden>
+        <div class="breakdown-heading">
+          <div>
+            <h3>Breakdown&nbsp;explorer</h3>
+            <p>
+              Choose up to three grouping levels. For example:
+              status, then assignee, then priority.
+            </p>
+          </div>
+        </div>
+
+        <div class="breakdown-controls">
+          <label>
+            Level&nbsp;1
+            <select id="breakdown-level-1">
+              <option value="status" selected>Status</option>
+              <option value="priority">Priority</option>
+              <option value="assignee">Assignee</option>
+            </select>
+          </label>
+
+          <label>
+            Level&nbsp;2
+            <select id="breakdown-level-2">
+              <option value="" selected>None</option>
+              <option value="status">Status</option>
+              <option value="priority">Priority</option>
+              <option value="assignee">Assignee</option>
+            </select>
+          </label>
+
+          <label>
+            Level&nbsp;3
+            <select id="breakdown-level-3">
+              <option value="" selected>None</option>
+              <option value="status">Status</option>
+              <option value="priority">Priority</option>
+              <option value="assignee">Assignee</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="breakdown-results"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <div>
+                <p class="site-footer-title">Kanban&nbsp;Football</p>
+                <p class="site-footer-note">
+                    A small demo board for moving work downfield.
+                </p>
+            </div>
+
+            <nav class="site-footer-links" aria-label="Footer">
+                <a href="index.html">Home</a>
+                <a href="stats.html">Stats</a>
+                <a href="team.html">Team</a>
+                <a href="about.html">About</a>
+            </nav>
+        </div>
+
+        <p class="site-footer-meta">
+            Built by Ember&nbsp;Seoni · Header&nbsp;image:&nbsp;CC0
+        </p>
+    </footer>
+  </body>
+</html>

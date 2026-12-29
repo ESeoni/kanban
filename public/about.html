@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en-us">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="About Kanban Football">
+        <title>About</title>
+        <link rel="stylesheet" href="styles.css">
+        <script src="./sidebar.js" defer></script>
+        <link rel="icon" type="image/jpeg" href="favicon.jpg">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+    </head>
+    <body class="nav-open">
+        <a href="index.html">
+            <header>
+                <h1>Kanban Football</h1>
+            </header>
+        </a>
+        <nav>
+            <a href="javascript:void(0)" id="navbtn" onclick="closeNav()">&times;</a>
+            <span id="nav_links">
+                <a href="index.html">Home</a>
+                <a href="stats.html">Stats</a>
+                <a href="team.html">Team</a>
+                <a href="about.html" aria-current="page">About</a>
+            </span>
+        </nav>
+        <main class="about-page">
+            <p class="about-kicker">Move the work downfield</p>
+            <h2>About Kanban Football</h2>
+            <p class="about-lede">
+                Kanban Football is a small agile-development board demo
+                with a football theme. It turns the usual columns into
+                stages of a drive: work starts in your own end&nbsp;zone,
+                moves downfield, enters the red&nbsp;zone for review, and
+                finally reaches the end&nbsp;zone when it is done.
+            </p>
+            <p>
+                The intent is to gamify development a little and make
+                progress visible at a glance. It is a working demo,
+                though not a production project-management system or a
+                place to store your only copy of important work.
+            </p>
+
+            <section class="about-section" aria-labelledby="how-it-works">
+                <h3 id="how-it-works">How it works</h3>
+                <div class="about-grid">
+                    <article class="about-card">
+                        <h4>The board</h4>
+                        <p>
+                            Create football-shaped task cards, give them
+                            descriptions, priorities, due dates, and
+                            assignees, then drag them between To-Do,
+                            In&nbsp;Progress, In&nbsp;Review, and Done. Changes are
+                            saved to the database.
+                        </p>
+                    </article>
+                    <article class="about-card">
+                        <h4>The team</h4>
+                        <p>
+                            Add simulated team members if you want
+                            them, choose their colors, and assign work
+                            to them. Their names
+                            and colors can be edited later; deleting a
+                            member leaves their tasks unassigned rather
+                            than deleting the tasks.
+                        </p>
+                    </article>
+                    <article class="about-card">
+                        <h4>The stats</h4>
+                        <p>
+                            See totals for open, completed, and overdue
+                            work, plus breakdowns by status, priority,
+                            and assignee. The breakdown explorer can nest
+                            those categories to show where work is piling
+                            up.
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="about-section" aria-labelledby="privacy-demo">
+                <h3 id="privacy-demo">A private demo board</h3>
+                <p>
+                    There is no account to create. When you first arrive,
+                    the app starts an anonymous session and gives your
+                    browser its own board and starter tasks. No
+                    simulated team members are created for you. Other
+                    visitors get separate boards and cannot
+                    see or change yours.
+                </p>
+                <p>
+                    That also means the board belongs to this browser
+                    session. Clearing cookies, using a private window, or
+                    switching browsers or devices will start a different
+                    board. Until account login exists, treat this as a
+                    demo rather than permanent storage.
+                </p>
+            </section>
+
+            <section class="about-section" aria-labelledby="limitations">
+                <h3 id="limitations">Current limitations</h3>
+                <ul>
+                    <li>Each visitor has one private board; boards cannot be shared.</li>
+                    <li>Team members are simulated, so assignments do not notify or belong to real accounts.</li>
+                    <li>The four workflow columns are fixed.</li>
+                    <li>There are no comments, attachments, notifications, or activity history.</li>
+                    <li>Losing the anonymous browser session means losing access to that board.</li>
+                </ul>
+            </section>
+
+            <section class="about-section" aria-labelledby="planned">
+                <h3 id="planned">Planned improvements</h3>
+                <p>
+                    Longer-term improvements include login through GitHub
+                    and real teams that can see and share projects.
+                    Team-lead accounts could assign tasks, while member
+                    accounts could move their own work into review,
+                    providing basic role-based access control. Comments
+                    would make more sense after real accounts exist, when
+                    each comment can be attributed to a person.
+                </p>
+            </section>
+
+            <section class="about-section about-credits" aria-labelledby="credits">
+                <h3 id="credits">Credits</h3>
+                <p>
+                    Built by Ember&nbsp;Seoni. The header image is available
+                    under&nbsp;CC0.
+                </p>
+            </section>
+        </main>
+        <footer class="site-footer">
+            <div class="site-footer-inner">
+                <div>
+                    <p class="site-footer-title">Kanban&nbsp;Football</p>
+                    <p class="site-footer-note">
+                        A small demo board for moving work downfield.
+                    </p>
+                </div>
+
+                <nav class="site-footer-links" aria-label="Footer">
+                    <a href="index.html">Home</a>
+                    <a href="stats.html">Stats</a>
+                    <a href="team.html">Team</a>
+                    <a href="about.html">About</a>
+                </nav>
+            </div>
+
+            <p class="site-footer-meta">
+                Built by Ember&nbsp;Seoni · Header&nbsp;image:&nbsp;CC0
+            </p>
+        </footer>
+    </body>
+</html>

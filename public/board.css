@@ -1,0 +1,658 @@
+/* ============================================================
+   Board columns
+   ============================================================ */
+
+.board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.board table {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 75vh;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid black;
+}
+
+/* Avoid double-thick seams between neighboring columns. */
+.board table:not(:last-of-type) {
+  border-right: none;
+}
+
+.board thead,
+.board tbody,
+.board tr,
+.board th,
+.board td {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.board thead {
+  flex: 0 0 auto;
+}
+
+.board th,
+.board td {
+  border: 1px solid black;
+}
+
+.board th {
+  background-color: rgb(0 0 0 / 0.08);
+}
+
+.board td {
+  background-color: rgb(255 255 255 / 0.72);
+}
+
+.board .drop-zone {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.stage-todo,
+.stage-in-progress,
+.stage-in-review,
+.stage-done {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgb(255 255 255 / 0.16) 0 2rem,
+    transparent 2rem 4rem
+  );
+}
+
+.stage-todo {
+  background-color: #f3f7ef;
+}
+
+.stage-in-progress {
+  background-color: #dff2d8;
+}
+
+.stage-in-review {
+  background-color: #bfe3b4;
+}
+
+.stage-done {
+  background-color: #8fd07f;
+}
+
+.board .spacer-row td {
+  min-height: 1px;
+  border: none;
+  background: transparent;
+}
+
+/* ============================================================
+   New-card row
+   ============================================================ */
+
+.board .new-row {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #000000;
+  cursor: pointer;
+}
+
+.board .new-row .button_td {
+  min-height: 0;
+  padding: 0.35rem;
+  border: none;
+  background: #000000;
+  text-align: center;
+}
+
+.board .new-row:hover .button_td {
+  background: #111111;
+}
+
+.new-card-button {
+  display: block;
+  width: auto;
+  margin-inline: auto;
+  padding: 0.45rem 0.8rem;
+  border: none;
+  background-color: #000000;
+  color: white;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.board .new-row:hover .new-card-button {
+  color: #12bc00;
+}
+
+.new-card-button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+/* ============================================================
+   Football cards and badges
+   ============================================================ */
+
+.card-row {
+  cursor: grab;
+}
+
+.card-row:active {
+  cursor: grabbing;
+}
+
+.card-row td {
+  padding: 0.8rem;
+  color: white;
+  font-weight: 700;
+  text-shadow: 1px 1px 2px black;
+  -webkit-text-stroke: 0.01em black;
+  background:
+    linear-gradient(
+      to bottom,
+      transparent calc(50% - 1px),
+      rgb(255 255 255 / 0.55) calc(50% - 1px),
+      rgb(255 255 255 / 0.55) calc(50% + 1px),
+      transparent calc(50% + 1px)
+    ),
+    linear-gradient(135deg, #96502a, #6f3519 55%, #8a4522);
+}
+
+.card-row:focus-visible td {
+  outline: 3px solid #12bc00;
+  outline-offset: -3px;
+}
+
+.card-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.45rem 0.75rem;
+  align-items: start;
+}
+
+.card-title {
+  overflow-wrap: anywhere;
+}
+
+.card-meta {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.card-badge {
+  padding: 0.18rem 0.5rem;
+  border: 1px solid black;
+  border-radius: 999px;
+  color: black;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-shadow: none;
+  -webkit-text-stroke: 0;
+}
+
+.priority-low {
+  background: #dbeafe;
+}
+
+.priority-medium,
+.due-soon {
+  background: #fef3c7;
+}
+
+.priority-high,
+.due-overdue {
+  background: #fee2e2;
+}
+
+.due-safe {
+  background: #dcfce7;
+  border-color: #15803d;
+}
+
+.due-soon {
+  border-color: #b45309;
+}
+
+.due-overdue {
+  border-color: #b91c1c;
+  color: #7f1d1d;
+}
+
+.due-none,
+.assignee-badge.unassigned {
+  background: rgb(255 255 255 / 0.82);
+  border-color: #4b5563;
+  color: #374151;
+}
+
+.assignee-badge {
+  --assignee-color: #6b7280;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+  background: color-mix(
+    in srgb,
+    var(--assignee-color) 18%,
+    white
+  );
+  border-color: var(--assignee-color);
+  color: #111111;
+}
+
+.assignee-dot {
+  flex: 0 0 auto;
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 1px solid #111111;
+  border-radius: 50%;
+  background: var(--assignee-color);
+}
+
+/* ============================================================
+   Card dialogs and forms
+   ============================================================ */
+
+.new-card-dialog {
+  width: min(560px, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  border: 2px solid black;
+  border-radius: 12px;
+  background: #f3f7ef;
+  color: black;
+}
+
+.new-card-dialog::backdrop {
+  background: rgb(0 0 0 / 0.55);
+}
+
+#new-card-form {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dialog-header h2,
+.add-member-section h3 {
+  margin: 0;
+}
+
+#new-card-form label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 700;
+}
+
+#new-card-form input,
+#new-card-form select,
+#new-card-form textarea,
+#new-card-form button {
+  font: inherit;
+}
+
+#new-card-form input,
+#new-card-form select,
+#new-card-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid #14532d;
+  border-radius: 6px;
+  background: white;
+}
+
+#new-card-form input[type="color"] {
+  height: 2.75rem;
+  padding: 0.25rem;
+  cursor: pointer;
+}
+
+#new-card-form input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+#new-card-form input[type="color"]::-webkit-color-swatch,
+#new-card-form input[type="color"]::-moz-color-swatch {
+  border: 1px solid #14532d;
+  border-radius: 4px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.add-member-section {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid #14532d;
+  border-radius: 8px;
+  background: #dff2d8;
+}
+
+.add-member-section[hidden] {
+  display: none;
+}
+
+.form-error {
+  min-height: 1.25em;
+  margin: 0;
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.danger-button {
+  background: #b91c1c;
+  color: white;
+}
+
+.danger-button:hover {
+  background: #991b1b;
+}
+
+.danger-button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+/* ============================================================
+   Board loading overlay
+   ============================================================ */
+
+.board-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  background: rgb(243 247 239 / 0.88);
+  backdrop-filter: blur(2px);
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 250ms ease,
+    visibility 250ms ease;
+}
+
+.board-loading.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loading-card {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  padding: 1.5rem 2rem;
+  border: 2px solid black;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.18);
+  text-align: center;
+}
+
+.loading-card p {
+  margin: 0;
+  font-weight: 700;
+}
+
+.loading-ball {
+  position: relative;
+  width: 72px;
+  height: 44px;
+  border: 2px solid #3f2415;
+  border-radius: 50%;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0 12%,
+      white 12% 20%,
+      transparent 20% 80%,
+      white 80% 88%,
+      transparent 88%
+    ),
+    #7c4a21;
+  animation: loading-ball-bob 900ms ease-in-out infinite alternate;
+}
+
+.loading-ball::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 3px;
+  border-radius: 999px;
+  background: white;
+  transform: translate(-50%, -50%);
+  box-shadow:
+    0 -6px 0 -1px white,
+    0 6px 0 -1px white;
+}
+
+@keyframes loading-ball-bob {
+  from {
+    transform: translateY(0) rotate(-7deg);
+  }
+
+  to {
+    transform: translateY(-8px) rotate(7deg);
+  }
+}
+
+.loading-bar {
+  width: 180px;
+  height: 8px;
+  overflow: hidden;
+  border: 1px solid #14532d;
+  border-radius: 999px;
+  background: #dff2d8;
+}
+
+.loading-bar span {
+  display: block;
+  width: 45%;
+  height: 100%;
+  border-radius: inherit;
+  background: #12bc00;
+  animation: loading-bar-slide 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes loading-bar-slide {
+  from {
+    transform: translateX(-20%);
+  }
+
+  to {
+    transform: translateX(145%);
+  }
+}
+
+/* ============================================================
+   Smooth solid drag-and-drop
+   ============================================================ */
+
+.card-row {
+  /* Let touch swipes scroll. A stationary long press arms dragging
+     in app.js; after that, touchmove is prevented while dragging. */
+  touch-action: pan-x pan-y;
+  -webkit-touch-callout: none;
+}
+
+.card-row.drag-armed td {
+  outline: 3px solid #12bc00;
+  outline-offset: -3px;
+  filter: brightness(1.08);
+}
+
+body.dragging-card {
+  cursor: grabbing;
+  user-select: none;
+}
+
+body.dragging-card .card-row {
+  cursor: grabbing;
+}
+
+/* The original row stays in the layout as the drop placeholder. */
+.card-row.drag-placeholder td {
+  border: 2px dashed #14532d;
+  background: rgb(255 255 255 / 0.35);
+  box-shadow: inset 0 0 0 2px rgb(18 188 0 / 0.25);
+}
+
+.card-row.drag-placeholder .card-content {
+  visibility: hidden;
+}
+
+/* The clone that follows the pointer is fully solid. */
+.card-row.drag-ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  display: block;
+  margin: 0;
+  opacity: 1;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.card-row.drag-ghost td {
+  display: block;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  box-shadow: 0 16px 32px rgb(0 0 0 / 0.35);
+}
+
+/* ============================================================
+   Board responsive and motion preferences
+   ============================================================ */
+
+@media (max-width: 560px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-ball,
+  .loading-bar span {
+    animation: none;
+  }
+
+  .card-row {
+    transition: none !important;
+  }
+}
+
+/* Mobile board: one readable column at a time, swipe sideways
+   through the stages with snap alignment. */
+@media (max-width: 900px) {
+  .board {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(82vw, 340px);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    overflow-anchor: none;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    padding-bottom: 0.75rem;
+  }
+
+  .board table {
+    height: min(68dvh, 640px);
+    scroll-snap-align: start;
+  }
+
+  .board table:not(:last-of-type) {
+    border-right: 1px solid black;
+  }
+
+  .card-meta {
+    flex-wrap: wrap;
+  }
+
+  .new-card-dialog,
+  #delete-card-dialog {
+    width: calc(100vw - 1.5rem);
+    max-height: calc(100dvh - 1.5rem);
+  }
+
+  #new-card-form {
+    padding: 1rem;
+  }
+
+  .dialog-actions {
+    flex-wrap: wrap;
+  }
+
+  .dialog-actions button {
+    flex: 1 1 8rem;
+  }
+}
+
+.board-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.75rem;
+}
+
+.board-toolbar .danger-button,
+#clear-all-cards-dialog .danger-button {
+  padding: 0.65rem 1rem;
+  border: 1px solid black;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.board-toolbar .danger-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+#clear-all-cards-dialog {
+  width: min(480px, calc(100vw - 2rem));
+  padding: 1.25rem;
+  border: 2px solid black;
+  border-radius: 12px;
+  background: #f3f7ef;
+  color: black;
+}
+
+#clear-all-cards-dialog::backdrop {
+  background: rgb(0 0 0 / 0.55);
+}
